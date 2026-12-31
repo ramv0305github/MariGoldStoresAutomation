@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marigold Market</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="fileWarning" hidden><strong>The store is not running.</strong> Do not double-click this file. In the project folder run <code>python app.py</code>, then open <code>http://127.0.0.1:5000</code>.</div>
+<script>if (location.protocol === "file:") document.getElementById("fileWarning").hidden = false;</script>
+<div class="strip">Free delivery from ₹999 · Use code <b>SAVE10</b> for 10% off · Demo college project, no money moves</div>
+<header>
+  <a class="logo" href="/">🌼 Marigold<span>Market</span></a>
+  <input id="q" type="search" placeholder="Search for rice, earbuds, gifts…" aria-label="Search products">
+  <nav><span id="who"></span><button id="ordersBtn" hidden>My orders</button><button id="adminBtn" hidden>Admin</button><button id="authBtn">Log in</button><a class="cartlink" href="#cartBox">🛒 Cart <b id="count">0</b></a></nav>
+</header>
+<div id="cats" role="group" aria-label="Categories"></div>
+<section class="hero">
+  <div><h1>Everyday things, delivered.</h1><p>Shop by hand, or tell our AI agent your budget and let it fill your cart.</p><a class="btn" href="#products">Shop now</a></div>
+  <div class="art" aria-hidden="true">🛍️</div>
+</section>
+<p id="notice" role="status"></p>
+<main>
+  <section id="products"><div class="head"><h2 id="heading">All products</h2><select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name</option></select></div><div class="grid" id="grid"></div></section>
+  <aside>
+    <div class="box" id="cartBox"><h2>🛒 Your cart</h2><div id="cart"></div></div>
+    <div class="box"><h2>🤖 Shopping agent</h2><div id="chat" aria-live="polite"></div>
+      <form id="ask"><input id="msg" maxlength="500" placeholder="e.g. gift under ₹1000" aria-label="Message the agent" required><button class="p" id="send">Send</button></form></div>
+  </aside>
+</main>
+<footer><div><b>Marigold Market</b><p>A college project demonstrating an online store with an AI shopping agent.</p></div>
+  <div><b>Payment</b><p>Cash on delivery, dummy UPI, dummy card</p></div><div><b>Offers</b><p>SAVE10 on orders from ₹999</p></div></footer>
+<dialog id="auth"><h2>Log in or register</h2><form id="authForm">
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password (8+ characters)" minlength="8" required>
+  <p class="err"></p><button class="p" value="login">Log in</button><button value="register">Create account</button><button type="button" class="close">Cancel</button></form></dialog>
+<dialog id="checkout"><h2>Checkout</h2><div id="sum"></div><form id="orderForm">
+  <input name="name" placeholder="Full name" maxlength="80" required><input name="phone" type="tel" placeholder="Phone" maxlength="20" required>
+  <textarea name="address" placeholder="Delivery address" maxlength="300" required></textarea>
+  <select name="method" aria-label="Payment method"><option value="cod">Cash on delivery</option><option value="upi">UPI (dummy)</option><option value="card">Card (dummy)</option></select>
+  <p class="err"></p><button class="p">Continue</button><button type="button" class="close">Cancel</button></form></dialog>
+<dialog id="gateway"><h2>DemoPay test gateway</h2><p id="payInfo"></p>
+  <p class="m">This is a simulation. Do not enter real card or UPI details; none are needed.</p>
+  <p class="err" id="payErr"></p><div class="row"><button class="p" id="payOk">Simulate success</button><button id="payFail">Simulate failure</button><button class="close">Cancel</button></div></dialog>
+<dialog id="panel"><h2 id="panelTitle"></h2><form id="productForm" hidden>
+  <input name="name" placeholder="Product name" required><input name="category" placeholder="Category" required>
+  <input name="price" type="number" min="1" placeholder="Price ₹" required><input name="stock" type="number" min="0" placeholder="Stock" required>
+  <p class="err"></p><button class="p">Add or update product</button></form><div id="list"></div><button class="close">Close</button></dialog>
+<script src="/static/app.js"></script>
+</body></html>
