@@ -1,0 +1,6 @@
+flask>=3.0
+anthropic
+python-dotenv
+pytest
+playwright
+openpyxl

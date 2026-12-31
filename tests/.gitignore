@@ -1,0 +1,8 @@
+.env
+shop.db
+__pycache__/
+.venv/
+.pytest_cache/
+qa/results/
+bdd-js/node_modules/
+bdd-js/reports/
